@@ -303,6 +303,7 @@ marsFetchBaroData <- function(con, target_id, start_date, end_date, data_interva
   if(data_interval == "5 mins"){
     # Pivot wider
     baro <- baro |>
+      dplyr::filter(lubridate::minute(dtime) %% 5 == 0) |>
       tidyr::pivot_wider(names_from = "smp_id",
                          values_from = "baro_psi") |>
       padr::pad(start_val = min(baro$dtime),
